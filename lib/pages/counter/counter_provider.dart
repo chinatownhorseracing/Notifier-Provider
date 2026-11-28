@@ -1,23 +1,41 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-class Counter extends Notifier<int> {
-  final int arg;
+part 'counter_provider.g.dart';
 
-  Counter(this.arg);
+// class Counter extends Notifier<int> {
+//   final int arg;
 
+//   Counter(this.arg);
+
+//   @override
+//   int build() {
+//     ref.onDispose(() {
+//       print('[counterProvider] disposed');
+//     });
+//     return arg;
+//   }
+
+//   void increment() {
+//     state++;
+//   }
+// }
+
+// final counterProvider = NotifierProvider.autoDispose.family<Counter, int, int>(
+//   Counter.new,
+// );
+
+@riverpod
+class Counter extends _$Counter {
   @override
-  int build() {
+  int build(int initialValue) {
     ref.onDispose(() {
       print('[counterProvider] disposed');
     });
-    return arg;
+    return initialValue;
   }
 
   void increment() {
     state++;
   }
 }
-
-final counterProvider = NotifierProvider.autoDispose.family<Counter, int, int>(
-  Counter.new,
-);
