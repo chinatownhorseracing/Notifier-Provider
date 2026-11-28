@@ -1,12 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class Counter extends Notifier<int> {
+  final int arg;
+
+  Counter(this.arg);
+
   @override
   int build() {
     ref.onDispose(() {
       print('[counterProvider] disposed');
     });
-    return 0;
+    return arg;
   }
 
   void increment() {
@@ -14,4 +18,6 @@ class Counter extends Notifier<int> {
   }
 }
 
-final counterProvider = NotifierProvider.autoDispose<Counter, int>(Counter.new);
+final counterProvider = NotifierProvider.autoDispose.family<Counter, int, int>(
+  Counter.new,
+);
