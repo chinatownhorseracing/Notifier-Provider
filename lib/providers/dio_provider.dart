@@ -6,6 +6,6 @@ part 'dio_provider.g.dart';
 @riverpod
 Dio dio(Ref ref) {
   return Dio(
-    BaseOptions(baseUrl: 'https://www.bored.api.lewagon.com/api/activity'),
+    BaseOptions(baseUrl: 'https://bored.api.lewagon.com/api/activity'),
   );
 }
