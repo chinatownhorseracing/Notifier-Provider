@@ -1,7 +1,7 @@
 import 'package:notifier_provider/models/activity.dart';
-import 'package:notifier_provider/pages/enum_activity/enum_activity_state.dart';
 import 'package:notifier_provider/providers/dio_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:notifier_provider/pages/enum_async_activity/enum_async_activity_state.dart';
 
 part 'enum_async_activity_provider.g.dart';
 
@@ -18,13 +18,20 @@ class MyCounter extends _$MyCounter {
 @riverpod
 class EnumAsyncActivity extends _$EnumAsyncActivity {
   int _errorCounter = 0;
+
+  EnumAsyncActivity() {
+    print('[EnumAsyncActivity] constructor called');
+  }
+
   @override
   EnumAsyncActivityState build() {
+    print('[enumAsyncActivityProvider] initialized');
     ref.onDispose(() {
       print('[enumAsyncActivityProvider] disposed');
     });
     ref.watch(myCounterProvider);
     print('hashCode: $hashCode');
+    fetchActivity(activityTypes[0]);
     return EnumAsyncActivityState.initial();
   }
 

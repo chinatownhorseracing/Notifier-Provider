@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:notifier_provider/models/activity.dart';
-import 'package:notifier_provider/pages/enum_activity/enum_activity_provider.dart';
-import 'package:notifier_provider/pages/enum_activity/enum_activity_state.dart';
+import 'package:notifier_provider/pages/enum_async_activity/enum_async_activity_provider.dart';
+import 'package:notifier_provider/pages/enum_async_activity/enum_async_activity_state.dart';
 
 class EnumActivityPage extends ConsumerStatefulWidget {
   const EnumActivityPage({super.key});
@@ -17,14 +17,6 @@ class EnumActivityPage extends ConsumerStatefulWidget {
 }
 
 class _EnumActivityPageState extends ConsumerState<EnumActivityPage> {
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration.zero, () {
-      ref.read(enumActivityProvider.notifier).fetchActivity(activityTypes[0]);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     ref.listen<EnumActivityState>(
