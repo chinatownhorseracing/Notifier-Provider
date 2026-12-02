@@ -4,13 +4,6 @@ sealed class SealedAsyncActivityState {
   const SealedAsyncActivityState();
 }
 
-final class SealedAsyncActivityInitial extends SealedAsyncActivityState {
-  const SealedAsyncActivityInitial();
-
-  @override
-  String toString() => 'SealedAsyncActivityInitial()';
-}
-
 final class SealedAsyncActivityLoading extends SealedAsyncActivityState {
   const SealedAsyncActivityLoading();
 
