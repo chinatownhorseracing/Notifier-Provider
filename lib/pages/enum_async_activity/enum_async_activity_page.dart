@@ -8,19 +8,13 @@ import 'package:notifier_provider/models/activity.dart';
 import 'package:notifier_provider/pages/enum_async_activity/enum_async_activity_provider.dart';
 import 'package:notifier_provider/pages/enum_async_activity/enum_async_activity_state.dart';
 
-class EnumActivityPage extends ConsumerStatefulWidget {
-  const EnumActivityPage({super.key});
+class EnumAsyncActivityPage extends ConsumerWidget {
+  const EnumAsyncActivityPage({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _EnumActivityPageState();
-}
-
-class _EnumActivityPageState extends ConsumerState<EnumActivityPage> {
-  @override
-  Widget build(BuildContext context) {
-    ref.listen<EnumActivityState>(
-      enumActivityProvider,
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<EnumAsyncActivityState>(
+      enumAsyncActivityProvider,
       (previous, next) {
         if (next.status == ActivityStatus.failure) {
           showDialog(
@@ -34,11 +28,12 @@ class _EnumActivityPageState extends ConsumerState<EnumActivityPage> {
         }
       },
     );
-    final activityState = ref.watch(enumActivityProvider);
+    final activityState = ref.watch(enumAsyncActivityProvider);
+    print('activityState: $activityState');
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('EnumActivityNotifier'),
+        title: const Text('EnumAsyncActivityNotifier'),
         actions: [
           IconButton(
             onPressed: () {
@@ -48,19 +43,13 @@ class _EnumActivityPageState extends ConsumerState<EnumActivityPage> {
           ),
           IconButton(
             onPressed: () {
-              ref.invalidate(enumActivityProvider);
+              ref.invalidate(enumAsyncActivityProvider);
             },
             icon: const Icon(Icons.refresh),
           ),
         ],
       ),
       body: switch (activityState.status) {
-        ActivityStatus.initial => const Center(
-          child: Text(
-            'Get some activity',
-            style: TextStyle(fontSize: 20),
-          ),
-        ),
         ActivityStatus.loading => const Center(
           child: CircularProgressIndicator(),
         ),
@@ -84,7 +73,7 @@ class _EnumActivityPageState extends ConsumerState<EnumActivityPage> {
         onPressed: () {
           final randomNumber = Random().nextInt(activityTypes.length);
           ref
-              .read(enumActivityProvider.notifier)
+              .read(enumAsyncActivityProvider.notifier)
               .fetchActivity(activityTypes[randomNumber]);
         },
         label: Text(

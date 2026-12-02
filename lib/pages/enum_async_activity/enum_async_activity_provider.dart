@@ -20,6 +20,7 @@ class EnumAsyncActivity extends _$EnumAsyncActivity {
   int _errorCounter = 0;
 
   EnumAsyncActivity() {
+    // state = EnumAsyncActivityState.initial();
     print('[EnumAsyncActivity] constructor called');
   }
 
@@ -31,6 +32,12 @@ class EnumAsyncActivity extends _$EnumAsyncActivity {
     });
     ref.watch(myCounterProvider);
     print('hashCode: $hashCode');
+    state = EnumAsyncActivityState.initial();
+    // state = EnumAsyncActivityState(
+    //   status: ActivityStatus.failure,
+    //   activity: Activity.empty(),
+    //   error: 'Initial Failure',
+    // );
     fetchActivity(activityTypes[0]);
     return EnumAsyncActivityState.initial();
   }

@@ -92,7 +92,7 @@ final class EnumAsyncActivityProvider
   }
 }
 
-String _$enumAsyncActivityHash() => r'b960163f3320ed903935ae91811da558a58c9bab';
+String _$enumAsyncActivityHash() => r'cac9af29e2d3e7a396d1b0746a1312832969867d';
 
 abstract class _$EnumAsyncActivity extends $Notifier<EnumAsyncActivityState> {
   EnumAsyncActivityState build();
